@@ -287,7 +287,6 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main .section").forEach(s => io.observe(s));
 
-  $("#fullTable").innerHTML = buildTable(PRODUCTS, { full: true, img: true });
   renderGrid(); renderCmp(); renderRank(); renderGB(); renderCalc();
   if (location.hash.startsWith("#p-")) openProduct(location.hash.slice(3));
 })();
