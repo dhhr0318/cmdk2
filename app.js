@@ -18,11 +18,6 @@
     return `<span class="amt">${num(v)}${u}</span>`;
   }
   const k2Text = p => p.k2 === "has" || p.k2 == null ? amt(p.k2) : `${amt(p.k2, "㎍")}${p.k2src ? `<small class="src">${p.k2src}</small>` : ""}`;
-  function ratio(p) {
-    if (!p.mg) return null;
-    return p.ca.v / p.mg.v;
-  }
-  const ratioText = p => { const r = ratio(p); return r == null ? `<span class="amt none">–</span>` : `<span class="ratio ${r >= 0.9 && r <= 2.2 ? "ok" : "off"}">${r.toFixed(1)} : 1</span>`; };
 
   /* ---------- 마그네슘 형태별 ---------- */
   const TYPE_ORDER = ["aquamin", "organic", "ferment", "mix", "hydroxide", "oxide", "none"];
@@ -50,7 +45,6 @@
     b += row("칼슘 형태", p => `<span class="salt">${p.ca.salts.join("<br>")}</span>`, "key");
     b += row("마그네슘", p => p.mg ? top(p.mg.v, mgMax, "mg") : `<span class="amt none">–</span>`, "key");
     b += row("마그네슘 형태", p => `${p.mg ? `<span class="salt">${p.mg.salts.join("<br>")}</span>` : ""}${mgTag(p)}`, "key");
-    b += row("칼슘:마그네슘", ratioText, "key");
     b += row("비타민D", p => top(p.d, dMax, "IU"), "key");
     b += row("비타민K2", p => typeof p.k2 === "number" ? `${top(p.k2, k2Max, "㎍")}${p.k2src ? `<small class="src">${p.k2src}</small>` : ""}` : amt(p.k2), "key");
     b += row("폴리감마<br>글루탐산", p => top(p.pga, pgaMax, "mg"), "key");
@@ -61,7 +55,7 @@
     b += row("기타 원료", p => p.extra.length ? `<span class="salt">${p.extra.map(esc).join("<br>")}</span>` : `<span class="amt none">–</span>`);
     b += row("기준량", p => `${p.basis} (${p.form})`);
     b += row("맛", p => p.flavor || "-");
-    b += row("1일 섭취량", p => p.dose.length ? `<span class="salt">${p.dose.join("<br>")}</span>` : `<span class="muted">-</span>`);
+    b += row("1일 섭취량", p => p.dose.length ? `<span class="salt">${p.dose.join("<br>")}</span>` : "");
     const w = opts.full ? 100 + ps.length * 120 : 90 + ps.length * 120;
     return `<table style="min-width:${w}px"><thead><tr><th>성분</th>${ps.map(p => `<th><button class="link-btn" data-open="${p.id}">${opts.img ? `<img src="${p.img}" alt="">` : ""}${esc(p.name)}</button></th>`).join("")}</tr></thead><tbody>${b}</tbody></table>`;
   }
@@ -182,7 +176,6 @@
     const p = byId[id]; if (!p) return;
     lastFocus = document.activeElement;
     const t = mgType(p);
-    const r = ratio(p);
     $("#sheetContent").innerHTML = `
       <div class="d-head"><img src="${p.img}" alt="">
         <div>${p.pick ? `<span class="tag pick">약사아빠 PICK</span>` : ""}<h3 id="sheetTitle">${esc(p.name)}</h3>
@@ -192,7 +185,7 @@
         <div><small>칼슘</small><b>${num(p.ca.v)}mg</b><span>${p.ca.salts.join(" + ")}</span></div>
         <div><small>마그네슘</small><b>${p.mg ? num(p.mg.v) + "mg" : "없음"}</b><span>${p.mg ? p.mg.salts.join(" + ") : ""}</span>${mgTag(p)}</div>
       </div>
-      <p class="d-mgdesc ${t.tone}">${t.desc}${r != null ? ` · 칼슘:마그네슘 <b>${r.toFixed(1)} : 1</b>` : ""}</p>
+      <p class="d-mgdesc ${t.tone}">${t.desc}</p>
       ${p.note ? `<div class="caution"><h4>📌 참고</h4>${esc(p.note)}</div>` : ""}
       <div class="d-box"><h4>함께 든 성분 (${p.basis} 기준)</h4><table class="ntable">
         <tr><td>비타민D</td><td>${amt(p.d, "IU")}</td></tr>
@@ -203,7 +196,7 @@
         <tr><td>망간</td><td>${amt(p.mn, "mg")}</td></tr>
       </table></div>
       ${p.extra.length ? `<div class="d-box"><h4>기타 원료</h4><div class="d-focus">${p.extra.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>` : ""}
-      <div class="d-box"><h4>1일 섭취량 (공식몰 기준)</h4>${p.dose.length ? `<ul>${p.dose.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted" style="margin:0">표기 확인 중이에요. 상담 주시면 알려드릴게요</p>`}</div>
+      ${p.dose.length ? `<div class="d-box"><h4>1일 섭취량 (공식몰 기준)</h4><ul>${p.dose.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       <div class="d-actions">
         <button class="btn ghost" data-cmp="${p.id}">${cmpSel.includes(p.id) ? "비교에서 빼기" : "＋ 비교에 담기"}</button>
         <a class="btn primary" href="${CONFIG.kakaoConsult}" target="_blank" rel="noopener">이 제품 상담하기</a>

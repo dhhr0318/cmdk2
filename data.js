@@ -12,7 +12,7 @@ const CONFIG = {
   multivita: "https://dhhr0318.github.io/multivita/",
   groupBuyLink: "https://papas-promise.com/surl/P/121?utm_source=yak.filter&utm_medium=gonggu&utm_campaign=calmadi",
   groupBuyStart: "2026-11-23T00:00:00+09:00",
-  groupBuyEnd: "2026-11-30T23:59:59+09:00",
+  groupBuyEnd: "2026-11-29T23:59:59+09:00",
   groupBuyName: "칼마디케이투부스터",
 };
 
