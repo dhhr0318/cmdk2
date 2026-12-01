@@ -10,7 +10,10 @@ const CONFIG = {
   kakaoGroup: "https://open.kakao.com/o/gY5QGdXi",
   instagram: "https://www.instagram.com/yak.filter/",
   multivita: "https://dhhr0318.github.io/multivita/",
-  groupBuyLink: "https://papas-promise.com/surl/P/121?utm_source=yak.filter&utm_medium=gonggu&utm_campaign=calmadi",
+  // 공구 쉬는 동안: groupBuyNext에 다음 시기를 적으면 "돌아올게요" 안내가 나와요
+  // 공구 다시 열 때: groupBuyNext를 ""로 비우고 아래 링크와 시작·마감일을 새로 넣어주세요
+  groupBuyNext: "2027년 3월",
+  groupBuyLink: "",
   groupBuyStart: "2026-11-23T00:00:00+09:00",
   groupBuyEnd: "2026-11-29T23:59:59+09:00",
   groupBuyName: "칼마디케이투부스터",
