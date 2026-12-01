@@ -245,11 +245,16 @@
     const dday = Math.ceil((e - now) / 86400000);
     const open = Math.ceil((s - now) / 86400000);
     const state = now < s ? `오픈 예정 · D-${open}` : now <= e ? (dday <= 1 ? "오늘 마감!" : `진행중 · 마감 D-${dday - 1}`) : "마감";
-    $("#gb").innerHTML = `<span class="state">${state}</span>
+    const head = CONFIG.groupBuyNext
+      ? `<span class="state">공동구매 종료</span>
+      <h3>📅 ${CONFIG.groupBuyNext}에 돌아올게요!</h3>
+      <p><b>${CONFIG.groupBuyName}</b> 이번 공동구매는 마감됐어요. 함께해주셔서 감사해요🙏</p>`
+      : `<span class="state">${state}</span>
       <h3>📅 ${CONFIG.groupBuyName} 공동구매</h3>
       <p><b>${md(s)} ~ ${md(e)}</b></p>
       <p>🎁 선착순, 구매인증 이벤트도 놓치지 마세요^^</p>
-      <a class="btn" href="${CONFIG.groupBuyLink}" target="_blank" rel="noopener">${CONFIG.groupBuyName} 구매하러 가기 →</a>
+      <a class="btn" href="${CONFIG.groupBuyLink}" target="_blank" rel="noopener">${CONFIG.groupBuyName} 구매하러 가기 →</a>`;
+    $("#gb").innerHTML = `${head}
       <a class="btn kakao-btn" href="${CONFIG.kakaoGroup}" target="_blank" rel="noopener">💬 카톡 공구알림방</a>
       <p class="gb-kakao-note">공구 오픈 알림은 물론, 알림방에서만 진행하는 다양한 이벤트와 혜택이 있어요🎁<br>다음 공구 소식도 제일 먼저 알려드릴게요^^</p>
       <a class="gb-next" href="${CONFIG.multivita}#pick" target="_blank" rel="noopener"><b>💊 짝꿍 제품 · 이뮨파파</b> 보러가기 →<br><span>칼마디케이투부스터에 없는 미량 미네랄까지 채워줘요</span></a>`;
